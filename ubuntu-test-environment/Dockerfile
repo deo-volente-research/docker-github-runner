@@ -20,14 +20,11 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tz
 #Install Packages
 RUN apt install --no-install-recommends --yes nginx sudo curl git python3-pip rename fonts-roboto-unhinted xvfb mysql-client rabbitmq-server openssh-client mysql-server unzip
 
-#Install PHP8.3
-RUN apt install --no-install-recommends --yes  php8.3-cli php8.3-fpm php8.3-common php8.3-bcmath php8.3-curl php8.3-imagick php8.3-mbstring php8.3-pdo-mysql php8.3-sqlite3 php8.3-zip php8.3-amqp php8.3-gd php8.3-redis php8.3-soap php8.3-xml php8.3-intl php8.3-dom
-
-#Install php8.4
-RUN apt install --no-install-recommends --yes  php8.4-cli php8.4-fpm php8.4-common php8.4-bcmath php8.4-curl php8.4-imagick php8.4-mbstring php8.4-pdo-mysql php8.4-sqlite3 php8.4-zip php8.4-amqp php8.4-gd php8.4-redis php8.4-soap php8.4-xml php8.4-intl php8.4-dom
-
 #Install php8.5
 RUN apt install --no-install-recommends --yes  php8.5-cli php8.5-fpm php8.5-common php8.5-bcmath php8.5-curl php8.5-imagick php8.5-mbstring php8.5-pdo-mysql php8.5-sqlite3 php8.5-zip php8.5-amqp php8.5-gd php8.5-redis php8.5-soap php8.5-xml php8.5-intl php8.5-dom
+
+#Install php8.6
+RUN apt install --no-install-recommends --yes  php8.6-cli php8.6-fpm php8.6-common php8.6-bcmath php8.6-curl php8.6-imagick php8.6-mbstring php8.6-pdo-mysql php8.6-sqlite3 php8.6-zip php8.6-amqp php8.6-gd php8.6-redis php8.6-soap php8.6-xml php8.6-intl php8.6-dom
 
 #Install AWSCLI
 RUN pip3 install awscli --break-system-packages
