@@ -3,14 +3,14 @@ FROM getsentry/sentry-cli:latest AS sentry-cli
 FROM ubuntu:noble
 
 #Setup OS
-RUN apt update -y && apt -y upgrade && apt install lsb-release ca-certificates apt-transport-https software-properties-common wget -y
+RUN apt update -y && apt -y upgrade && apt install lsb-release ca-certificates apt-transport-https software-properties-common wget curl -y
 
 #Add Sentry CLI
 COPY --from=sentry-cli /usr/local/bin/sentry /usr/local/bin/sentry
 RUN sentry --version
 
-#Install PHP ondrej PPA
-RUN add-apt-repository ppa:ondrej/php -y
+#Install PHP repository
+RUN curl -fsSL https://packages.sury.org/php/README.txt -o /tmp/install-php-repository && bash /tmp/install-php-repository
 
 #Fetch latest packages
 RUN apt update -y
@@ -52,15 +52,14 @@ RUN wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.d
 RUN mkdir -p /etc/opt/chrome/policies/managed && echo '{ "LocalNetworkAccessAllowedForUrls": ["*"] }' > /etc/opt/chrome/policies/managed/testcafe.json
 
 #Setup PHP
-RUN sed -i 's/memory_limit = 128M/memory_limit = 4096M/g' /etc/php/8.3/cli/php.ini
-RUN sed -i 's/memory_limit = 128M/memory_limit = 4096M/g' /etc/php/8.4/cli/php.ini
 RUN sed -i 's/memory_limit = 128M/memory_limit = 4096M/g' /etc/php/8.5/cli/php.ini
+RUN sed -i 's/memory_limit = 128M/memory_limit = 4096M/g' /etc/php/8.6/cli/php.ini
 
 # Make cache dir for applications available
 RUN mkdir -p /var/www/.cache && chmod 777 /var/www/.cache
 
-#Make php8.3 default
-RUN update-alternatives --set php /usr/bin/php8.3
+#Make php8.5 default
+RUN update-alternatives --set php /usr/bin/php8.5
 
 #Disable github dubious owner checks
 RUN git config --system --add safe.directory '*'
