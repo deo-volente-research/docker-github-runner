@@ -1,4 +1,4 @@
-FROM getsentry/sentry-cli:latest as sentry-cli
+FROM getsentry/sentry-cli:latest AS sentry-cli
 
 FROM ubuntu:noble
 
@@ -6,7 +6,8 @@ FROM ubuntu:noble
 RUN apt update -y && apt -y upgrade && apt install lsb-release ca-certificates apt-transport-https software-properties-common wget -y
 
 #Add Sentry CLI
-COPY --from=sentry-cli /bin/sentry-cli /bin
+COPY --from=sentry-cli /usr/local/bin/sentry /usr/local/bin/sentry
+RUN sentry --version
 
 #Install PHP ondrej PPA
 RUN add-apt-repository ppa:ondrej/php -y
